@@ -2,7 +2,7 @@
 
 Search any DSA concept across **315 lectures (114.5 hours, 6,933 moments)** of Striver's A2Z DSA playlist and jump directly to the exact second it was explained — with DSA topic filtering, embedded playback, and grounded AI summaries with 3 citation/refusal guards.
 
-**Live Demo:** [https://striver-a2z-video-rag.onrender.com](https://striver-a2z-video-rag.onrender.com) *(hosted on Render Free tier — first visit after 15 min idle takes ~30–50s to wake up)*
+**Live Demo:** [https://striver-a2z-video-rag.onrender.com](https://striver-a2z-video-rag.onrender.com)
 
 ---
 
