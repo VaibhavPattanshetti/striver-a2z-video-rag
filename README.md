@@ -126,13 +126,3 @@ uv sync --extra cuda     # Windows NVIDIA GPU transcription
 uv run striver-rag stats
 uv run striver-rag eval
 ```
-
----
-
-## Deploy Live on Render ($0 / No Credit Card)
-
-1. Push this repository to **GitHub**.
-2. Open [Render Dashboard](https://dashboard.render.com) -> **New +** -> **Web Service** (or **Blueprint** using `render.yaml`).
-3. Connect your GitHub repo and choose **Docker** runtime + **Free** plan.
-4. Set environment variable: `GROQ_API_KEY=<your_groq_api_key>`.
-5. Click **Deploy Web Service**. *(Note: Render Free spins down after 15 minutes of inactivity and wakes up in ~30–50s on the first request.)*
