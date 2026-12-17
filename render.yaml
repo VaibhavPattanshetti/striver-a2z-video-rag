@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: striver-a2z-rag
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: STRIVER_USE_BUNDLE
+        value: "1"
+      - key: STRIVER_EMBED_BACKEND
+        value: fastembed
+      - key: STRIVER_LLM_BACKEND
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false

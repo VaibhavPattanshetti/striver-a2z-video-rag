@@ -1,0 +1,46 @@
+[project]
+name = "striver-a2z-rag"
+version = "0.1.0"
+description = "Timestamp-level RAG over Striver's A2Z DSA Sheet YouTube playlist"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "yt-dlp>=2026.1.26",
+    "faster-whisper>=1.2.0",
+    "av>=14,<19",
+    "sentence-transformers>=6.0.0",
+    "qdrant-client>=1.19.0",
+    "groq>=1.6.0",
+    "google-genai>=2.19.0",
+    "python-dotenv>=1.2.3",
+    "typer>=0.21.0",
+    "rich>=14.4.0",
+    "fastapi>=0.141.1",
+    "uvicorn>=0.52.1",
+    "pydantic>=2.13.4",
+    "fastembed>=0.10.0",
+]
+
+[project.optional-dependencies]
+# CUDA runtime libraries needed by faster-whisper (ctranslate2) on Windows NVIDIA GPUs.
+# Install with: uv sync --extra cuda
+cuda = [
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12>=9",
+]
+
+[project.scripts]
+striver-rag = "striver_rag.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["striver_rag"]
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+

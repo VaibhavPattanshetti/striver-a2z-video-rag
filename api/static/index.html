@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Striver A2Z DSA Search — Timestamp-Level Video RAG</title>
+<meta name="description" content="Ask any Striver A2Z DSA question and jump to the exact second it was explained." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9889;</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: dark;
+    --bg:         #0b0d10;
+    --bg-soft:    #12151a;
+    --panel:      #161a20;
+    --panel-2:    #1c2129;
+    --border:     #262c36;
+    --border-lit: #333b47;
+    --text:       #e8edf3;
+    --text-dim:   #9aa4b2;
+    --text-faint: #68717f;
+    --accent:     #ee4b2b;
+    --accent-dim: #ee4b2b22;
+    --green:      #3fb950;
+    --amber:      #d9a441;
+    --radius:     12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #14181e 0%, var(--bg) 100%);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 24px 30px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .brand::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .tagline {
+    margin: 10px 0 0;
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 640px;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+  .stats b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* ---------- layout ---------- */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 24px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 30px;
+    align-items: start;
+  }
+  @media (max-width: 940px) {
+    main { grid-template-columns: 1fr; gap: 22px; }
+    .player-col { order: -1; }
+  }
+
+  /* ---------- search ---------- */
+  .search {
+    display: flex;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px 6px 6px 16px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+  .search svg { flex: none; align-self: center; color: var(--text-faint); }
+  input[type=text] {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+  }
+  input[type=text]:focus { outline: none; }
+  input[type=text]::placeholder { color: var(--text-faint); }
+  button.ask {
+    flex: none;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: filter .15s, opacity .15s;
+  }
+  button.ask:hover:not(:disabled) { filter: brightness(1.1); }
+  button.ask:disabled { opacity: .55; cursor: default; }
+
+  /* ---------- Upgrade 2: pro topic dropdown & badges ---------- */
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .topic-dd {
+    position: relative;
+    display: inline-block;
+  }
+  .topic-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+    transition: border-color .15s, background .15s, box-shadow .15s;
+  }
+  .topic-btn:hover { border-color: var(--border-lit); background: var(--panel-2); }
+  .topic-btn.filtered {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .topic-btn .dd-k {
+    color: var(--text-faint);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .topic-btn .dd-v {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .topic-btn .dd-chev {
+    color: var(--text-faint);
+    margin-left: 2px;
+    transition: transform .16s ease;
+  }
+  .topic-dd.open .dd-chev { transform: rotate(180deg); color: var(--text); }
+  .topic-dd.open .topic-btn {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+  .topic-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 40;
+    min-width: 240px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border-lit);
+    border-radius: 10px;
+    padding: 5px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .55);
+  }
+  .topic-menu[hidden] { display: none; }
+  .topic-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-dim);
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background .1s, color .1s;
+  }
+  .topic-opt:hover { background: var(--panel-2); color: var(--text); }
+  .topic-opt.active { background: var(--accent-dim); color: var(--text); font-weight: 600; }
+  .topic-opt-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-opt.active .topic-opt-right { color: var(--accent); }
+
+  .res-right {
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .topic-badge {
+    font-size: 11px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #303744;
+    background: #1d232d;
+    color: #b7c2d0;
+    white-space: nowrap;
+  }
+  .topic-badge[data-topic="Graphs"]          { background: #172736; border-color: #264866; color: #6cb6ff; }
+  .topic-badge[data-topic="DP"]              { background: #261c33; border-color: #483264; color: #c89bff; }
+  .topic-badge[data-topic="Trees & BST"]     { background: #162920; border-color: #26503b; color: #56d364; }
+  .topic-badge[data-topic="Binary Search"]   { background: #2b2214; border-color: #5a421e; color: #f0b44c; }
+  .topic-badge[data-topic="Arrays & Sorting"]{ background: #2d1b1b; border-color: #5b2e2e; color: #ff8c7a; }
+  .topic-badge[data-topic="Linked List"]     { background: #18282b; border-color: #284b52; color: #58d5e3; }
+  .topic-badge[data-topic="Stack & Queue"]   { background: #29202b; border-color: #513756; color: #e28ce8; }
+  .topic-badge[data-topic="Sliding Window"]  { background: #1f2718; border-color: #3d5127; color: #a7db5e; }
+  .topic-badge[data-topic="Greedy"]          { background: #292418; border-color: #544727; color: #e5c463; }
+
+  /* ---------- example chips ---------- */
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-dim);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--text); background: var(--panel-2); }
+
+  /* ---------- answer ---------- */
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 28px 0 10px;
+  }
+  .answer {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 12px;
+    white-space: pre-wrap;
+    font-size: 15.5px;
+  }
+  .answer.refused {
+    border-left-color: var(--amber);
+    background: linear-gradient(90deg, #d9a4410d, var(--panel) 60%);
+  }
+  .answer.idle { border-left-color: var(--border); color: var(--text-dim); }
+  .refusal-note {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-faint);
+    white-space: normal;
+  }
+
+  .cite {
+    display: inline-block;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    vertical-align: 1px;
+    transition: all .12s;
+  }
+  .cite:hover { background: var(--accent); color: #fff; }
+
+  /* ---------- player ---------- */
+  .player-col { position: sticky; top: 24px; }
+  #playerWrap {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  #playerBox { width: 100%; aspect-ratio: 16/9; background: #000; position: relative; }
+  #playerBox iframe, iframe#ytPlayer { width: 100%; height: 100%; border: 0; display: block; }
+  .placeholder {
+    height: 100%;
+    display: grid; place-items: center; align-content: center; gap: 10px;
+    padding: 26px; text-align: center;
+    color: var(--text-faint); font-size: 14px;
+  }
+  .placeholder .big { font-size: 30px; opacity: .35; }
+  #nowPlaying {
+    padding: 12px 15px;
+    font-size: 13px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 9px;
+  }
+  #nowPlaying .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-faint); flex: none; }
+  #nowPlaying.live .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  /* ---------- loading shimmer ---------- */
+  .shimmer { position: relative; overflow: hidden; }
+  .shimmer::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, #ffffff0a, transparent);
+    animation: sweep 1.3s infinite;
+  }
+  @keyframes sweep { to { transform: translateX(100%); } }
+  .skel { height: 13px; border-radius: 5px; background: var(--panel-2); margin-bottom: 10px; }
+  .skel:last-child { width: 62%; margin-bottom: 0; }
+
+  .empty-state {
+    background: var(--panel);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    color: var(--text-faint);
+    text-align: center;
+  }
+  .result {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    gap: 4px 13px;
+    width: 100%;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .result:hover { border-color: var(--accent); background: var(--panel-2); transform: translateX(2px); }
+  .result.active { border-color: var(--accent); background: var(--panel-2); }
+  .result .n {
+    grid-row: 1;
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    background: var(--accent-dim); color: var(--accent);
+    border-radius: 7px; font-size: 12px; font-weight: 700;
+  }
+  .result .title {
+    grid-row: 1;
+    font-size: 14.5px; font-weight: 550;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .result .at {
+    grid-row: 1;
+    font-variant-numeric: tabular-nums;
+    background: var(--accent); color: #fff;
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 12.5px; font-weight: 650;
+  }
+  .result .preview {
+    grid-column: 2 / 4; grid-row: 2;
+    color: var(--text-faint); font-size: 13px; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .weak-note {
+    background: #d9a4410f;
+    border: 1px solid #d9a44133;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    color: var(--amber);
+    font-size: 13.5px;
+  }
+  button.explain {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--border-lit);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--text-dim);
+    font: inherit; font-size: 14px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  button.explain:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+  button.explain:disabled { opacity: .55; cursor: default; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 24px 34px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">Striver's A2Z DSA Sheet • Video RAG</div>
+    <h1>Jump to the exact second Striver explained <em>anything</em>.</h1>
+    <p class="tagline">
+      Ask any DSA doubt in English. Search returns the exact lecture timestamps
+      instantly — plus an optional AI summary grounded only in the video transcripts.
+    </p>
+    <div class="stats">
+      <span><b id="statLectures">—</b> lectures</span>
+      <span><b id="statHours">—</b> hours indexed</span>
+      <span><b id="statChunks">—</b> searchable moments</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <form id="askForm">
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="q" type="text" maxlength="500" autocomplete="off" autofocus
+               placeholder="Ask e.g. Dijkstra priority queue, Kadane's intuition, or Morris traversal..." />
+        <button class="ask" id="askBtn" type="submit">Search</button>
+      </div>
+    </form>
+
+    <div class="topic-row">
+      <div class="topic-dd" id="topicDd">
+        <button type="button" class="topic-btn" id="topicBtn" aria-haspopup="listbox" aria-expanded="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-faint)">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          <span class="dd-k">Topic:</span>
+          <span class="dd-v" id="topicBtnText">All Topics</span>
+          <svg class="dd-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="topic-menu" id="topicMenu" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="examples" id="examples"></div>
+
+    <div class="label" id="resultsLabel">Where this was explained</div>
+    <div id="results" class="empty-state">
+      Ask a question and the exact lecture moments appear here. Click any one to play it.
+    </div>
+
+    <div id="explainWrap" hidden>
+      <button class="explain" id="explainBtn" type="button">
+        <span>✨</span> Summarise these in one paragraph
+      </button>
+      <div id="answer" hidden></div>
+    </div>
+  </section>
+
+  <section class="player-col">
+    <div id="playerWrap">
+      <div id="playerBox">
+        <div id="ytPlayer" style="width:100%;height:100%;">
+          <div class="placeholder">
+            <div class="big">▶</div>
+            <div>Click any timestamp and the lecture starts playing here,<br>at that exact second.</div>
+          </div>
+        </div>
+      </div>
+      <div id="nowPlaying"><span class="dot"></span><span id="nowText">No lecture loaded</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Grounded strictly in Striver's A2Z DSA playlist transcripts. If a topic wasn't covered, it refuses rather than guessing.
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const EXAMPLES = [
+  "Memoization vs tabulation in DP",
+  "Dijkstra's algorithm priority queue",
+  "Aggressive cows binary search",
+  "Kadane's algorithm intuition",
+  "Morris traversal O(1) space",
+  "Detect cycle",
+];
+
+const $ = (id) => document.getElementById(id);
+const form = $("askForm"), input = $("q"), askBtn = $("askBtn");
+const resultsEl = $("results");
+const nowText = $("nowText"), nowPlaying = $("nowPlaying");
+let selectedTopic = null;
+let lastSearchTopic = null;
+let topicItems = [];
+const topicDd = $("topicDd"), topicBtn = $("topicBtn"), topicMenu = $("topicMenu"), topicBtnText = $("topicBtnText");
+
+function closeTopicMenu() {
+  topicMenu.hidden = true;
+  topicDd.classList.remove("open");
+  topicBtn.setAttribute("aria-expanded", "false");
+}
+
+function renderTopicDropdown(topics, totalLectures) {
+  topicItems = [{ name: "All Topics", value: null, lectures: totalLectures }]
+    .concat((topics || []).map(t => ({ name: t.name, value: t.name, lectures: t.lectures })));
+
+  topicMenu.innerHTML = "";
+  const activeItem = topicItems.find(x => x.value === selectedTopic) || topicItems[0];
+  topicBtnText.textContent = `${activeItem.name} (${activeItem.lectures})`;
+  topicBtn.classList.toggle("filtered", Boolean(selectedTopic));
+
+  topicItems.forEach(item => {
+    const opt = document.createElement("button");
+    opt.type = "button";
+    opt.role = "option";
+    const isSel = selectedTopic === item.value;
+    opt.className = "topic-opt" + (isSel ? " active" : "");
+    opt.innerHTML = `<span></span><span class="topic-opt-right"><span>(${item.lectures})</span>${isSel ? "<span>✓</span>" : ""}</span>`;
+    opt.querySelector("span").textContent = item.name;
+    opt.onclick = () => {
+      selectedTopic = item.value;
+      closeTopicMenu();
+      renderTopicDropdown(topics, totalLectures);
+      if (input.value.trim()) {
+        form.requestSubmit();
+      } else {
+        input.focus();
+      }
+    };
+    topicMenu.appendChild(opt);
+  });
+}
+
+topicBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const willOpen = topicMenu.hidden;
+  topicMenu.hidden = !willOpen;
+  topicDd.classList.toggle("open", willOpen);
+  topicBtn.setAttribute("aria-expanded", String(willOpen));
+});
+
+document.addEventListener("click", (e) => {
+  if (!topicDd.contains(e.target)) closeTopicMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeTopicMenu();
+});
+
+fetch("/meta").then(r => r.json()).then(m => {
+  $("statLectures").textContent = m.lectures;
+  $("statHours").textContent = m.hours;
+  renderTopicDropdown(m.topics, m.lectures);
+}).catch(() => {});
+fetch("/stats").then(r => r.json()).then(s => {
+  $("statChunks").textContent = (s.chunks || 0).toLocaleString();
+}).catch(() => {});
+
+EXAMPLES.forEach(text => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = text;
+  b.onclick = () => { input.value = text; form.requestSubmit(); };
+  $("examples").appendChild(b);
+});
+
+let player = null;
+let directFrame = null;
+let apiReady = false;
+let apiBlocked = false;
+let pending = null;
+let currentVideo = null;
+
+function onYouTubeIframeAPIReady() {
+  apiReady = true;
+  apiBlocked = false;
+  if (pending && !directFrame) {
+    const p = pending;
+    pending = null;
+    jump(p.v, p.s, p.t, p.el, p.a);
+  }
+}
+
+setTimeout(() => {
+  if (!apiReady) {
+    apiBlocked = true;
+    if (pending) {
+      const p = pending;
+      pending = null;
+      jump(p.v, p.s, p.t, p.el, true);
+    } else if (!currentVideo) {
+      nowText.textContent = "Ready — click any timestamp to play embedded lecture.";
+    }
+  }
+}, 8000);
+
+function renderDirectEmbed(videoId, seconds, auto = false) {
+  const box = document.getElementById("playerBox");
+  const start = Math.max(0, Math.floor(seconds));
+  const src = `https://www.youtube.com/embed/${videoId}?start=${start}&autoplay=${auto ? 0 : 1}&rel=0`;
+  if (!directFrame) {
+    box.innerHTML = "";
+    directFrame = document.createElement("iframe");
+    directFrame.id = "ytPlayer";
+    directFrame.allow = "autoplay; encrypted-media; picture-in-picture";
+    directFrame.allowFullscreen = true;
+    box.appendChild(directFrame);
+  }
+  directFrame.src = src;
+  currentVideo = videoId;
+}
+
+function jump(videoId, seconds, title, el, auto = false) {
+  if (apiBlocked || directFrame || !apiReady) {
+    if (!apiReady && !apiBlocked) {
+      pending = { v: videoId, s: seconds, t: title, el, a: auto };
+    }
+    renderDirectEmbed(videoId, seconds, auto);
+  } else if (!player) {
+    player = new YT.Player("ytPlayer", {
+      width: "100%",
+      height: "100%",
+      videoId: videoId,
+      playerVars: { rel: 0, modestbranding: 1, playsinline: 1, start: Math.floor(seconds), autoplay: auto ? 0 : 1 },
+      events: {
+        onReady: (e) => { if (!auto) e.target.playVideo(); },
+        onError: (e) => showPlayerError(videoId, seconds, e.data),
+      },
+    });
+    currentVideo = videoId;
+  } else if (currentVideo === videoId) {
+    player.seekTo(seconds, true);
+    player.playVideo();
+  } else {
+    player.loadVideoById({ videoId: videoId, startSeconds: seconds });
+    currentVideo = videoId;
+  }
+
+  const ytUrl = `https://www.youtube.com/watch?v=${videoId}&t=${Math.floor(seconds)}s`;
+  nowText.textContent = `${title} — ${fmt(seconds)} `;
+  const ext = document.createElement("a");
+  ext.href = ytUrl; ext.target = "_blank"; ext.rel = "noopener";
+  ext.style.cssText = "color:var(--accent);margin-left:6px;text-decoration:none;font-weight:600";
+  ext.textContent = "↗";
+  ext.title = "Open on YouTube";
+  nowText.appendChild(ext);
+
+  nowPlaying.classList.add("live");
+  document.querySelectorAll(".result.active").forEach(n => n.classList.remove("active"));
+  if (el) el.classList.add("active");
+  if (!auto && window.innerWidth <= 940) {
+    document.getElementById("playerWrap").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function showPlayerError(videoId, seconds, code) {
+  const url = `https://www.youtube.com/watch?v=${videoId}&t=${Math.floor(seconds)}s`;
+  nowText.innerHTML = `Can't play here (error ${code}). `
+    + `<a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">Open on YouTube ↗</a>`;
+  nowPlaying.classList.remove("live");
+}
+
+function fmt(t) {
+  t = Math.max(0, Math.floor(t));
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  const mm = String(m).padStart(2, "0"), ss = String(s).padStart(2, "0");
+  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+let lastQuery = "";
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+  lastQuery = question;
+  const activeTopic = selectedTopic;
+  lastSearchTopic = activeTopic;
+
+  askBtn.disabled = true; askBtn.textContent = "…";
+  $("explainWrap").hidden = true;
+  $("explainBtn").hidden = false;
+  $("answer").hidden = true;
+  resultsEl.className = "shimmer";
+  resultsEl.innerHTML = '<div class="skel" style="height:58px"></div>'
+                      + '<div class="skel" style="height:58px"></div>'
+                      + '<div class="skel" style="height:58px"></div>';
+
+  try {
+    const res = await fetch("/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, topic: activeTopic })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Something went wrong (${res.status})`);
+    renderResults(data, activeTopic);
+  } catch (err) {
+    resultsEl.className = "empty-state";
+    resultsEl.textContent = String(err.message || err);
+  } finally {
+    askBtn.disabled = false; askBtn.textContent = "Search";
+  }
+});
+
+function renderResults(data, activeTopic = null) {
+  const results = data.results || [];
+  resultsEl.className = "";
+  resultsEl.innerHTML = "";
+  $("resultsLabel").textContent = activeTopic
+    ? `Where this was explained — ${activeTopic}`
+    : "Where this was explained";
+
+  if (!results.length) {
+    resultsEl.className = "empty-state";
+    resultsEl.textContent = activeTopic
+      ? `Nothing in "${activeTopic}" lectures matched closely. Switch back to "All Topics" or rephrase.`
+      : "Nothing in Striver's A2Z lectures matches this. This topic isn't covered in the playlist.";
+    return;
+  }
+
+  if (!data.confident) {
+    const note = document.createElement("div");
+    note.className = "weak-note";
+    note.textContent = "No strong match — these are the closest moments, but this topic may not be covered directly.";
+    resultsEl.appendChild(note);
+  }
+
+  results.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.className = "result"; b.type = "button";
+    b.innerHTML = `<span class="n">${i + 1}</span><span class="title"></span>`
+                + `<span class="res-right"><span class="topic-badge"></span><span class="at">${r.timestamp}</span></span>`
+                + `<span class="preview"></span>`;
+    b.querySelector(".title").textContent = r.title;
+    const badge = b.querySelector(".topic-badge");
+    badge.textContent = r.topic || "";
+    badge.dataset.topic = r.topic || "";
+    b.querySelector(".preview").textContent = r.preview;
+    b.onclick = () => jump(r.video_id, r.start_sec, r.title, b);
+    resultsEl.appendChild(b);
+  });
+
+  jump(results[0].video_id, results[0].start_sec, results[0].title, resultsEl.querySelector(".result"), true);
+
+  $("explainWrap").hidden = false;
+  $("explainBtn").disabled = false;
+  $("explainBtn").innerHTML = "<span>✨</span> Summarise these in one paragraph";
+}
+
+$("explainBtn").addEventListener("click", async () => {
+  const btn = $("explainBtn"), answerEl = $("answer");
+  btn.disabled = true; btn.innerHTML = "<span>✨</span> Writing…";
+  answerEl.hidden = false;
+  answerEl.className = "answer idle shimmer";
+  answerEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: lastQuery, topic: lastSearchTopic })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+    renderAnswer(data);
+    btn.hidden = true;
+  } catch (err) {
+    answerEl.className = "answer refused";
+    answerEl.textContent = String(err.message || err);
+    btn.disabled = false;
+    btn.innerHTML = "<span>✨</span> Try again";
+  }
+});
+
+function renderAnswer(result) {
+  const answerEl = $("answer");
+  const citations = result.citations || [];
+  answerEl.className = "answer" + (result.grounded ? "" : " refused");
+  answerEl.innerHTML = "";
+
+  result.answer.split(/(\[\d+\])/g).forEach(part => {
+    const m = part.match(/^\[(\d+)\]$/);
+    const c = m ? citations[Number(m[1]) - 1] : null;
+    if (c) {
+      const span = document.createElement("span");
+      span.className = "cite";
+      span.textContent = part;
+      span.title = `${c.title} @ ${c.timestamp}`;
+      span.onclick = () => jump(c.video_id, c.start_sec, c.title, null);
+      answerEl.appendChild(span);
+    } else {
+      answerEl.appendChild(document.createTextNode(part));
+    }
+  });
+
+  if (!result.grounded) {
+    const note = document.createElement("div");
+    note.className = "refusal-note";
+    note.textContent = "The lectures didn't cover this closely enough to summarise, so it won't guess. "
+      + "The timestamps above are still the closest moments found.";
+    answerEl.appendChild(note);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "lectures": 315,
+  "hours": 114.5,
+  "topics": [
+    {
+      "name": "Arrays & Sorting",
+      "lectures": 30
+    },
+    {
+      "name": "Binary Search",
+      "lectures": 28
+    },
+    {
+      "name": "Linked List",
+      "lectures": 28
+    },
+    {
+      "name": "Stack & Queue",
+      "lectures": 19
+    },
+    {
+      "name": "Sliding Window",
+      "lectures": 12
+    },
+    {
+      "name": "Trees & BST",
+      "lectures": 53
+    },
+    {
+      "name": "Graphs",
+      "lectures": 56
+    },
+    {
+      "name": "DP",
+      "lectures": 56
+    },
+    {
+      "name": "Greedy",
+      "lectures": 13
+    },
+    {
+      "name": "Basics & Maths",
+      "lectures": 20
+    }
+  ]
+}

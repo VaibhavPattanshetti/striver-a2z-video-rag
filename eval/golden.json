@@ -1,0 +1,332 @@
+[
+  {
+    "q": "Why worst case is always considered in time complexity instead of best case?",
+    "expect_video_id": "FPu9Uld7W-E",
+    "expect_around_sec": 774,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Kadane's algorithm maximum subarray sum intuition",
+    "expect_video_id": "AHZpyENo7k4",
+    "expect_around_sec": 403,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "3 sum problem optimal two pointer approach",
+    "expect_video_id": "DhFh8Kw7ymk",
+    "expect_around_sec": 747,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Set Matrix Zeroes O(1) space optimal first row first column",
+    "expect_video_id": "N0MgLvceX7M",
+    "expect_around_sec": 1273,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Aggressive cows binary search minimum distance between cows",
+    "expect_video_id": "R_Mfw4ew-Vo",
+    "expect_around_sec": 792,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Book allocation problem binary search brute force and search space",
+    "expect_video_id": "Z0hwjftStI4",
+    "expect_around_sec": 411,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Diameter of binary tree O(N) height calculation",
+    "expect_video_id": "Rezetez59Nk",
+    "expect_around_sec": 231,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Lowest common ancestor LCA in binary tree null return case",
+    "expect_video_id": "_-QHfMDde90",
+    "expect_around_sec": 472,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Morris traversal O(1) space threaded binary tree rightmost node",
+    "expect_video_id": "80Zug6D1_r4",
+    "expect_around_sec": 445,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Delete a node in binary search tree BST right child attach",
+    "expect_video_id": "kouxiP_H5WE",
+    "expect_around_sec": 332,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "How does BFS traversal in graphs work using queue and visited array?",
+    "expect_video_id": "-tgVpUgsQ5k",
+    "expect_around_sec": 409,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Kahn's algorithm topological sort using indegree and BFS queue",
+    "expect_video_id": "73sneFXuTEg",
+    "expect_around_sec": 237,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Dijkstra's algorithm priority queue distance array initialization",
+    "expect_video_id": "V6H1qAeB-l4",
+    "expect_around_sec": 351,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Bellman Ford algorithm negative cycle detection after n-1 iterations",
+    "expect_video_id": "0vVofAhAYjc",
+    "expect_around_sec": 1293,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Disjoint Set union by rank vs union by size path compression",
+    "expect_video_id": "aBxjDBC4M1U",
+    "expect_around_sec": 323,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Difference between memoization and tabulation in dynamic programming",
+    "expect_video_id": "tyB0ztf0DNY",
+    "expect_around_sec": 1415,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Subset sum equals target DP take or not take recurrence",
+    "expect_video_id": "fWX9xDmIzRI",
+    "expect_around_sec": 314,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "0/1 knapsack single array space optimization in DP",
+    "expect_video_id": "GqOmJHQZivw",
+    "expect_around_sec": 52,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Longest common subsequence LCS match and not match recurrence",
+    "expect_video_id": "NPZn9jBrX8U",
+    "expect_around_sec": 811,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Edit distance 1 based indexing for minus 1 base case",
+    "expect_video_id": "fJaKO8FbDdo",
+    "expect_around_sec": 1134,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Longest increasing subsequence LIS memoization intuition",
+    "expect_video_id": "ekcwMsSIzVc",
+    "expect_around_sec": 83,
+    "tolerance_sec": 150
+  },
+  {
+    "q": "Matrix chain multiplication partition DP k loop",
+    "expect_video_id": "vRVfmbCFW7Y",
+    "expect_around_sec": 1596,
+    "tolerance_sec": 240
+  },
+  {
+    "q": "Reverse a linked list iterative prev and next pointer",
+    "expect_video_id": "D2vI2DNJGd8",
+    "expect_around_sec": 380,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Detect loop or cycle in linked list slow and fast pointer",
+    "expect_video_id": "wiOo4DC5GGA",
+    "expect_around_sec": 442,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Reverse nodes in K group in linked list connecting previous group",
+    "expect_video_id": "lIar1skcQYI",
+    "expect_around_sec": 724,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Longest substring without repeating characters sliding window map",
+    "expect_video_id": "-zSxTJkcdAo",
+    "expect_around_sec": 620,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Minimum window substring sliding window shrinking left pointer",
+    "expect_video_id": "WJaij9ffOIY",
+    "expect_around_sec": 533,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Minimum number of platforms required in a railway station sorting arrival and departure",
+    "expect_video_id": "AsGzwR_FWok",
+    "expect_around_sec": 797,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Trapping rainwater prefix max suffix max two pointers",
+    "expect_video_id": "1_5VuquLbXg",
+    "expect_around_sec": 573,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Largest rectangle in histogram stack left smaller and right smaller O(N)",
+    "expect_video_id": "Bzat9vgD0fs",
+    "expect_around_sec": 634,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Implement LRU cache doubly linked list and hashmap capacity",
+    "expect_video_id": "z9bJUPxzFOw",
+    "expect_around_sec": 238,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How do we handle duplicate elements when low, mid, and high are equal in rotated sorted array?",
+    "expect_video_id": "w2G2W8l__pc",
+    "expect_around_sec": 387,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How to merge overlapping intervals by checking the end of the previous interval?",
+    "expect_video_id": "IexN60k62jo",
+    "expect_around_sec": 671,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Why do we use a priority queue instead of a normal queue in Dijkstra's algorithm?",
+    "expect_video_id": "3dINsjyfooY",
+    "expect_around_sec": 172,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Kruskal's algorithm discard redundant edges using disjoint set?",
+    "expect_video_id": "DMnDM_sxVig",
+    "expect_around_sec": 517,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Kosaraju's algorithm find strongly connected components by reversing graph edges?",
+    "expect_video_id": "R6uoSjZ2imo",
+    "expect_around_sec": 380,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Tarjan's algorithm detect bridges in a graph using insertion time and lowest reachable time?",
+    "expect_video_id": "qrAub5z8FeA",
+    "expect_around_sec": 709,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Sieve of Eratosthenes mark multiples of prime numbers?",
+    "expect_video_id": "g5Fuxn_AvSk",
+    "expect_around_sec": 207,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Fractional Knapsack pick items when a knapsack has limited weight capacity?",
+    "expect_video_id": "1ibsQrnuEEg",
+    "expect_around_sec": 357,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "Why do we jump to index plus 2 after selling in Buy and Sell Stocks with Cooldown?",
+    "expect_video_id": "IGIe46xw3YY",
+    "expect_around_sec": 293,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Vertical Order Traversal assign vertical lines and levels in a binary tree?",
+    "expect_video_id": "q_a6lpbKJdw",
+    "expect_around_sec": 201,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How to serialize and deserialize a binary tree with null markers using level order traversal?",
+    "expect_video_id": "-YbXySKJsX8",
+    "expect_around_sec": 285,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How to flatten a binary tree to a linked list in O(1) space using Morris traversal idea?",
+    "expect_video_id": "sWf7k1x9XR4",
+    "expect_around_sec": 253,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does LFU cache evict the least frequently used key using minFreq?",
+    "expect_video_id": "mzqHlAW7jeE",
+    "expect_around_sec": 259,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How does Sliding Window Maximum use a monotonic deque to track the largest element?",
+    "expect_video_id": "NwBvene4Imo",
+    "expect_around_sec": 600,
+    "tolerance_sec": 180
+  },
+  {
+    "q": "How do AVL tree rotations (LL, RR, LR, RL) balance a binary search tree?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How does a Segment Tree support lazy propagation for range updates?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How does the A* shortest path algorithm use heuristics compared to Dijkstra?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How do React hooks like useEffect work?",
+    "expect_refusal": true
+  },
+  {
+    "q": "What is the difference between a Kubernetes pod and deployment?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How do I file my income tax return in India?",
+    "expect_refusal": true
+  },
+  {
+    "q": "Explain the attention mechanism in transformers with QKV matrices",
+    "expect_refusal": true
+  },
+  {
+    "q": "What is the difference between SQL INNER JOIN and LEFT JOIN?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How does HTTPS TLS handshake work in web browsers?",
+    "expect_refusal": true
+  },
+  {
+    "q": "Explain Docker containers vs virtual machines",
+    "expect_refusal": true
+  },
+  {
+    "q": "What is Python GIL Global Interpreter Lock?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How does MongoDB sharding work for distributed databases?",
+    "expect_refusal": true
+  },
+  {
+    "q": "What is the difference between git rebase and git merge?",
+    "expect_refusal": true
+  },
+  {
+    "q": "How to center a div using CSS Flexbox and Grid?",
+    "expect_refusal": true
+  },
+  {
+    "q": "Explain OAuth2 access tokens vs refresh tokens",
+    "expect_refusal": true
+  }
+]
