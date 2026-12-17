@@ -55,7 +55,7 @@ Online Serving (FastAPI + Docker, ~306 MB RAM):
 ## Project Structure
 
 ```text
-striver-a2z-rag/
+striver-a2z-video-rag/
 ├── api/
 │   ├── main.py               # FastAPI backend (/search, /ask, /meta, /stats, /health)
 │   └── static/index.html     # Single-page UI with topic filter & YouTube player
@@ -84,26 +84,29 @@ striver-a2z-rag/
 
 ## Quickstart (Clone & Run in 60 Seconds)
 
-You **do not need a GPU** or hours of transcription to run this locally — all `6,933` vectors are already included in `deploy/vectors.npz`.
+Requires **Python 3.11 or 3.12**. You **do not need a GPU** or hours of transcription to run this locally — all `6,933` vectors are already included in `deploy/vectors.npz`.
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>.git
-cd <YOUR_REPO_NAME>
+git clone https://github.com/VaibhavPattanshetti/striver-a2z-video-rag.git
+cd striver-a2z-video-rag
 ```
 
 ### 2. Install lightweight web dependencies & run
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS / Linux:      source .venv/bin/activate
 
 pip install -r requirements-deploy.txt
 ```
 
-*(Optional)* Create a `.env` file from `.env.example` and add your free `GROQ_API_KEY` if you want the **Summarise** button enabled (timestamp search works without any API key):
+*(Optional)* Create a `.env` file and add a free `GROQ_API_KEY` if you want the **Summarise** button enabled (timestamp search works without any API key):
 ```bash
+# macOS / Linux:
 cp .env.example .env
+# Windows PowerShell:
+Copy-Item .env.example .env
 ```
 
 Start the web app:
@@ -116,10 +119,9 @@ Open **`http://127.0.0.1:8000`** in your browser!
 
 ## Full Pipeline Setup (Optional — Re-ingest From YouTube)
 
-If you want to transcribe a playlist from scratch or run evaluation (`striver-rag eval`), install the full dependencies with `uv`:
+If you want to transcribe a playlist from scratch on Windows (RTX 3050 CUDA tuned in `pyproject.toml`), install the full dependencies with `uv`:
 
 ```bash
-uv sync                  # CPU / macOS / Linux
 uv sync --extra cuda     # Windows NVIDIA GPU transcription
 uv run striver-rag stats
 uv run striver-rag eval
