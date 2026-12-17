@@ -8,9 +8,7 @@ Search any DSA concept across **315 lectures (114.5 hours, 6,933 moments)** of S
 
 *Unofficial student project, not affiliated with Striver or take U forward. All lectures belong to their creator.*
 
-<!-- Add a screenshot: save it as docs/screenshot.png, then move the next line out of this comment
-![Search results and embedded player](docs/screenshot.png)
--->
+![Search results and embedded player](docs/screenshot.jpg)
 
 ---
 
